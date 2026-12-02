@@ -5,21 +5,30 @@
   - :root                      → tema claro (padrão)
   - prefers-color-scheme: dark → tema escuro quando o sistema pede e não há escolha salva
   - [data-theme='dark']        → tema escuro escolhido no botão
+
+  Paleta Grafite: neutros sem matiz, quase preto no tema escuro. O destaque (acc) é o próprio
+  texto: botão grafite no tema claro, branco-gelo no escuro.
+  Bordas finas feitas do próprio texto em baixa opacidade.
+  Três papéis de texto: ink (principal), sub (secundário) e muted (meta, números de PR, datas).
+  Cor só com significado: info (aberto), ok/err (linhas do diff), warn (em andamento),
+  merged (PR mergeada), e os ícones da frase do início.
 */
 :root {
-  --bg: #e9ecf0;
+  --bg: #f1f1f2;
   --tile: #ffffff;
-  --tile-2: #f3f5f8;
-  --ink: #16191d;
-  --sub: #555b65;
-  --line: #dadee4;
-  --acc: #2557d6;
+  --tile-2: #f6f6f7;
+  --ink: #141416;
+  --sub: #52525a;
+  --muted: #6b6b73;
+  --line: rgb(20 20 22 / 0.1);
+  --acc: #141416;
   --acc-ink: #ffffff;
-  --hl: #c7d7fe;
+  --info: #2563eb;
   --err: #b42318;
   --ok: #1e7b34;
+  --warn: #a15c07;
   --merged: #6f42c1;
-  --code-bg: #16191d;
+  --code-bg: #141416;
   --code-fg: #d7dce3;
   --code-key: #8ec5ff;
   --code-str: #a5e3b2;
@@ -29,37 +38,41 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #111316;
-    --tile: #1a1d22;
-    --tile-2: #23272d;
-    --ink: #eceef1;
-    --sub: #a2a9b4;
-    --line: #2d3239;
-    --acc: #7aa2ff;
-    --acc-ink: #0b1838;
-    --hl: rgb(122 162 255 / 0.34);
-    --err: #ff8a80;
-    --ok: #7bd88f;
+    --bg: #0c0c0e;
+    --tile: #141416;
+    --tile-2: #1c1c1f;
+    --ink: #ededef;
+    --sub: #a1a1a8;
+    --muted: #80808a;
+    --line: rgb(237 237 239 / 0.08);
+    --acc: #ededef;
+    --acc-ink: #0c0c0e;
+    --info: #6ea0ff;
+    --err: #f47a80;
+    --ok: #5cc98a;
+    --warn: #f0b45a;
     --merged: #a371f7;
-    --code-bg: #0b0d10;
+    --code-bg: #08080a;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #111316;
-  --tile: #1a1d22;
-  --tile-2: #23272d;
-  --ink: #eceef1;
-  --sub: #a2a9b4;
-  --line: #2d3239;
-  --acc: #7aa2ff;
-  --acc-ink: #0b1838;
-  --hl: rgb(122 162 255 / 0.34);
-  --err: #ff8a80;
-  --ok: #7bd88f;
+  --bg: #0c0c0e;
+  --tile: #141416;
+  --tile-2: #1c1c1f;
+  --ink: #ededef;
+  --sub: #a1a1a8;
+  --muted: #80808a;
+  --line: rgb(237 237 239 / 0.08);
+  --acc: #ededef;
+  --acc-ink: #0c0c0e;
+  --info: #6ea0ff;
+  --err: #f47a80;
+  --ok: #5cc98a;
+  --warn: #f0b45a;
   --merged: #a371f7;
-  --code-bg: #0b0d10;
+  --code-bg: #08080a;
   color-scheme: dark;
 }
 
@@ -69,11 +82,14 @@
   --color-tile-2: var(--tile-2);
   --color-ink: var(--ink);
   --color-sub: var(--sub);
+  --color-muted: var(--muted);
   --color-line: var(--line);
   --color-acc: var(--acc);
   --color-acc-ink: var(--acc-ink);
   --color-err: var(--err);
   --color-ok: var(--ok);
+  --color-info: var(--info);
+  --color-warn: var(--warn);
   --color-merged: var(--merged);
   --color-code-bg: var(--code-bg);
   --color-code-fg: var(--code-fg);
@@ -115,26 +131,6 @@
   h3 {
     text-wrap: balance;
   }
-  /*
-    Texto corrido justificado. A hifenização (lang="pt-BR") evita buracos entre as palavras
-    nas colunas estreitas do celular. Títulos, botões e rótulos continuam alinhados à esquerda.
-  */
-  p,
-  dd,
-  li {
-    text-align: justify;
-    hyphens: auto;
-  }
-  a {
-    hyphens: manual;
-  }
-}
-
-/* Marca-texto atrás das palavras do título. */
-.hl {
-  background: linear-gradient(transparent 62%, var(--hl) 62%);
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 @media (prefers-reduced-motion: reduce) {

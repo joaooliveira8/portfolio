@@ -5,7 +5,14 @@ import { tile, tileLabel } from './ui'
 
 // Fluxo e regra tirados de docs/regras-do-negocio.md (RN-011 e RN-015)
 // e de testes/casos-de-teste.md (CT-AUTH-002) do repositório do projeto.
-const states = ['Aberto', 'Em andamento', 'Aguardando usuário', 'Resolvido', 'Fechado']
+// Cada estado tem a cor do que significa: novo, em andamento, parado esperando alguém, resolvido, encerrado.
+const states = [
+  { name: 'Aberto', dot: 'bg-info' },
+  { name: 'Em andamento', dot: 'bg-warn' },
+  { name: 'Aguardando usuário', dot: 'bg-muted' },
+  { name: 'Resolvido', dot: 'bg-ok' },
+  { name: 'Fechado', dot: 'bg-ink' },
+]
 
 function TicketsVisual() {
   return (
@@ -13,36 +20,28 @@ function TicketsVisual() {
       <figcaption className={tileLabel}>Máquina de estados de um chamado</figcaption>
       <ol className="mt-5 flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
         {states.map((s, i) => (
-          <li key={s} className="flex items-center gap-2">
-            <span
-              className={[
-                'rounded-full border px-3 py-1.5 text-sm font-semibold whitespace-nowrap',
-                i === 0 && 'border-acc text-acc',
-                i === states.length - 1 && 'border-ink bg-ink text-bg',
-                i > 0 && i < states.length - 1 && 'border-line bg-tile-2',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              {s}
+          <li key={s.name} className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-2 rounded-lg border border-line bg-tile-2 px-3 py-1.5 text-sm font-medium whitespace-nowrap">
+              <span className={`size-2 shrink-0 rounded-full ${s.dot}`} aria-hidden="true" />
+              {s.name}
             </span>
-            {i < states.length - 1 && <FlowArrowIcon className="shrink-0 rotate-90 text-sub sm:rotate-0" />}
+            {i < states.length - 1 && <FlowArrowIcon className="shrink-0 rotate-90 text-muted sm:rotate-0" />}
           </li>
         ))}
       </ol>
       <p className="mt-5 flex gap-3 rounded-xl border border-dashed border-line p-4 text-[15px]">
-        <LoopIcon className="mt-0.5 shrink-0 text-acc" />
+        <LoopIcon className="mt-0.5 shrink-0 text-warn" />
         <span>
-          <strong>Solução rejeitada:</strong> se o usuário recusar a solução, o chamado volta sozinho para Em
-          andamento. <span className="font-mono text-[13px] text-sub">RN-015</span>
+          <span className="font-medium">Solução rejeitada:</span> se o usuário recusar a solução, o chamado volta sozinho para Em
+          andamento. <span className="font-mono text-[13px] text-muted">RN-015</span>
         </span>
       </p>
       <div className="mt-3 rounded-xl bg-tile-2 p-4">
         <div className="flex flex-wrap justify-between gap-2 font-mono text-[12px]">
-          <span className="font-medium text-acc">CT-AUTH-002</span>
-          <span className="text-sub">Autenticação · prioridade alta</span>
+          <span className="font-medium text-ink">CT-AUTH-002</span>
+          <span className="text-muted">Autenticação · prioridade alta</span>
         </div>
-        <p className="mt-2 font-semibold">Login com credenciais inválidas</p>
+        <p className="mt-2 font-medium">Login com credenciais inválidas</p>
         <p className="text-[15px] text-sub">Esperado: mensagem de erro, e o usuário não é autenticado.</p>
       </div>
     </figure>
@@ -51,8 +50,8 @@ function TicketsVisual() {
 
 // Miniaturas com cores fixas: mostram os dois temas lado a lado, independente do tema atual.
 const palettes = {
-  claro: { bg: '#e9ecf0', tile: '#ffffff', ink: '#16191d', sub: '#c9ced6', acc: '#2557d6' },
-  escuro: { bg: '#111316', tile: '#1a1d22', ink: '#eceef1', sub: '#3a4048', acc: '#7aa2ff' },
+  claro: { bg: '#f1f1f2', tile: '#ffffff', ink: '#141416', sub: '#cfcfd4', acc: '#141416' },
+  escuro: { bg: '#0c0c0e', tile: '#141416', ink: '#ededef', sub: '#34343a', acc: '#ededef' },
 }
 
 function MiniScreen({ name }: { name: keyof typeof palettes }) {
@@ -76,7 +75,7 @@ function MiniScreen({ name }: { name: keyof typeof palettes }) {
         <div className="rounded-lg" style={{ background: p.tile }} />
         <div className="col-span-3 h-4 rounded-md" style={{ background: p.tile }} />
       </div>
-      <figcaption className="text-sm text-sub">Tema {name}</figcaption>
+      <figcaption className="text-sm text-muted">Tema {name}</figcaption>
     </figure>
   )
 }
@@ -91,7 +90,7 @@ function PortfolioVisual() {
       </div>
       <p className="mt-4 text-[15px] text-sub">
         Quer testar? Use o botão de tema no topo, ou envie o{' '}
-        <a href="#contato" className="font-semibold text-ink underline decoration-acc underline-offset-4">
+        <a href="#contato" className="font-medium text-ink underline decoration-sub underline-offset-4">
           formulário de contato
         </a>{' '}
         vazio.

@@ -41,7 +41,7 @@ async function sendMessage(values: Record<Field, string>) {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-line bg-tile-2 px-3.5 py-3 text-[15px] text-ink placeholder:text-sub/70 transition-colors aria-[invalid=true]:border-err'
+  'w-full rounded-lg border border-line bg-tile-2 px-3 py-2.5 text-[15px] text-ink placeholder:text-sub/70 transition-colors aria-[invalid=true]:border-err'
 
 export default function ContactForm() {
   const [errors, setErrors] = useState<Errors>({})
@@ -110,7 +110,7 @@ export default function ContactForm() {
     <form noValidate onSubmit={onSubmit} className="grid gap-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
-          <label htmlFor="contato-nome" className="text-sm font-semibold">
+          <label htmlFor="contato-nome" className="text-sm font-medium">
             Nome
           </label>
           <input
@@ -130,7 +130,7 @@ export default function ContactForm() {
           )}
         </div>
         <div className="grid gap-1.5">
-          <label htmlFor="contato-email" className="text-sm font-semibold">
+          <label htmlFor="contato-email" className="text-sm font-medium">
             E-mail
           </label>
           <input
@@ -153,7 +153,7 @@ export default function ContactForm() {
         </div>
       </div>
       <div className="grid gap-1.5">
-        <label htmlFor="contato-mensagem" className="text-sm font-semibold">
+        <label htmlFor="contato-mensagem" className="text-sm font-medium">
           Mensagem
         </label>
         <textarea

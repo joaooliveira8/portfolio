@@ -25,10 +25,10 @@ export default function Header() {
     <header className="sticky top-0 z-40 bg-bg/85 backdrop-blur-md">
       <div className={`${container} flex h-16 items-center gap-3`}>
         <a href="#inicio" className="flex min-w-0 items-center gap-2.5 rounded-lg">
-          <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-acc font-display text-[13px] font-extrabold text-acc-ink">
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-ink font-display text-[13px] font-semibold text-bg">
             {profile.initials}
           </span>
-          <span className="truncate font-semibold">{profile.name}</span>
+          <span className="truncate font-medium">{profile.name}</span>
         </a>
 
         <nav aria-label="Principal" className="ml-auto hidden md:block">
@@ -50,7 +50,7 @@ export default function Header() {
           <ThemeToggle />
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-full border border-line bg-tile md:hidden"
+            className="grid size-9 place-items-center rounded-lg border border-line bg-tile transition-colors hover:bg-tile-2 md:hidden"
             aria-expanded={open}
             aria-controls="menu-celular"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}

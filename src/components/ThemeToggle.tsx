@@ -13,7 +13,7 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid size-10 place-items-center rounded-full border border-line bg-tile transition-colors hover:border-acc"
+      className="grid size-9 place-items-center rounded-lg border border-line bg-tile text-sub transition-colors hover:bg-tile-2 hover:text-ink"
     >
       <Icon />
     </button>

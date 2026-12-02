@@ -33,14 +33,14 @@ export default function Links() {
         <header className="flex flex-col items-center text-center">
           <span
             aria-hidden="true"
-            className="grid size-24 place-items-center rounded-full bg-acc font-display text-4xl font-extrabold text-acc-ink"
+            className="grid size-24 place-items-center rounded-full bg-ink font-display text-4xl font-medium text-bg"
           >
             {profile.initials}
           </span>
-          <h1 className="mt-5 font-display text-3xl font-extrabold tracking-[-0.03em]">{profile.name}</h1>
-          <p className="mt-1 font-mono text-xs font-medium tracking-[0.12em] text-acc uppercase">{profile.role}</p>
+          <h1 className="mt-5 font-display text-3xl font-medium tracking-[-0.02em]">{profile.name}</h1>
+          <p className="mt-1 text-sm font-medium text-sub">{profile.role}</p>
           <p className="mt-3 max-w-[34ch] text-center text-sub">
-            Veja minhas redes e canais de contato. Clique em qualquer link para acessar.
+            React e TypeScript na tela, .NET e PostgreSQL na API. Portfólio, redes e contato
           </p>
         </header>
 
@@ -53,7 +53,7 @@ export default function Links() {
                 className={[
                   'flex items-center gap-3 rounded-2xl border px-4 py-3.5 transition-colors',
                   primary
-                    ? 'border-acc bg-acc text-acc-ink hover:brightness-110'
+                    ? 'border-acc bg-acc text-acc-ink hover:opacity-90'
                     : 'border-line bg-tile hover:border-acc',
                 ].join(' ')}
               >
@@ -66,7 +66,7 @@ export default function Links() {
                   <Icon />
                 </span>
                 <span className="min-w-0 flex-1 text-left">
-                  <span className="block font-semibold">{label}</span>
+                  <span className="block font-medium">{label}</span>
                   <span className={`block truncate text-sm ${primary ? 'opacity-85' : 'text-sub'}`}>{hint}</span>
                 </span>
                 <ArrowIcon className="shrink-0 opacity-70" />

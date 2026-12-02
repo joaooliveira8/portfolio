@@ -24,12 +24,12 @@ export type WorkEntry = {
 }
 
 export const workStats = {
-  asOf: '30/10/2026',
+  asOf: '02/12/2026',
   items: [
-    { value: '59', label: 'PRs mergeadas desde jul/2026' },
-    { value: '15', label: 'na API em .NET' },
-    { value: '43', label: 'no front-end web' },
-    { value: '1', label: 'no app mobile' },
+    { value: '76', label: 'PRs mergeadas desde jul/2026' },
+    { value: '20', label: 'na API em .NET' },
+    { value: '54', label: 'no front-end web' },
+    { value: '2', label: 'no app mobile' },
   ],
 }
 

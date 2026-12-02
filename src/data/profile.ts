@@ -1,11 +1,11 @@
-// Dados pessoais e de carreira. Fonte: currículo de out/2026.
+// Dados pessoais e de carreira. Fonte: currículo de dez/2026.
 // Para mudar texto do site, comece por aqui e por projects.ts.
 
 export const profile = {
   name: 'João Pedro Oliveira',
   shortName: 'João Pedro',
   initials: 'JP',
-  role: 'Desenvolvedor Front-end Júnior',
+  role: 'Desenvolvedor Full Stack Júnior',
   location: 'Vargem Grande Paulista, SP',
   email: 'jpramiro5@gmail.com',
   phone: '(11) 97063-1515',
@@ -16,18 +16,19 @@ export const profile = {
   // Chave do Web3Forms (https://web3forms.com): informe seu e-mail lá e cole aqui a chave que chegar.
   // Ela é pública por design, pode ficar no código. Vazia, o formulário abre o app de e-mail.
   contactFormKey: '',
-  now: 'Dev Front-end Júnior na DataSmartCom desde jul/2026 e cursando o 5º semestre de Sistemas de Informação na Faculdade Impacta.',
+  now: 'Dev Full Stack Júnior na DataSmartCom desde jul/2026 e cursando o 5º semestre de Sistemas de Informação na Faculdade Impacta.',
   language: 'Inglês intermediário, com leitura técnica avançada.',
 }
 
 // Mostrada como um package.json no início do site.
 export const stack: { key: string; items: string[] }[] = [
-  { key: 'dia-a-dia', items: ['react', 'typescript', 'javascript', 'tailwindcss', 'rtk-query', 'zod', 'html', 'css'] },
   {
-    key: 'quando-o-problema-pede',
-    items: ['dotnet', 'csharp', 'entity-framework', 'apis-rest', 'sql', 'postgresql', 'nodejs'],
+    key: 'front-end',
+    items: ['react', 'react-native', 'typescript', 'javascript', 'tailwindcss', 'rtk-query', 'zod', 'html', 'css'],
   },
-  { key: 'processo', items: ['git', 'github', 'jira', 'kanban', 'requisitos', 'casos-de-teste', 'uml'] },
+  { key: 'back-end', items: ['dotnet', 'csharp', 'entity-framework', 'apis-rest', 'sql', 'postgresql', 'nodejs'] },
+  { key: 'qualidade', items: ['xunit', 'testcontainers', 'casos-de-teste', 'criterios-de-aceite', 'code-review'] },
+  { key: 'processo', items: ['git', 'github', 'github-actions', 'jira', 'kanban', 'requisitos', 'uml'] },
 ]
 
 export type Job = {
@@ -40,13 +41,13 @@ export type Job = {
 export const jobs: Job[] = [
   {
     period: 'jul/2026 — hoje',
-    role: 'Desenvolvedor Front-end Júnior',
+    role: 'Desenvolvedor Front-end → Full Stack Júnior',
     company: 'DataSmartCom',
     summary:
-      'Interfaces em React e TypeScript, integração com APIs REST e ajustes pontuais no back-end em .NET, em time com Git e Kanban.',
+      'Contratado como front-end, hoje entrego da tela ao banco: React e TypeScript, API em .NET (C#) com PostgreSQL e app em React Native. Testes automatizados com xUnit e Testcontainers e roteiro de teste em cada PR.',
   },
   {
-    period: 'out/2024 — jun/2026',
+    period: 'out/2024 — jul/2026',
     role: 'Analista de Service Desk N2',
     company: 'Delfia – Field Service',
     summary:

@@ -22,8 +22,8 @@ export default function Hero() {
             Interfaces que <span className="hl">ninguém precisa explicar.</span>
           </h1>
           <p className="max-w-[54ch] text-lg text-sub">
-            Sou o {profile.shortName}, desenvolvedor front-end com React e TypeScript, e me aventuro no back-end em
-            .NET quando o problema pede. Antes do código, passei pelo suporte N2 em sistemas bancários, e é de lá que
+            Sou o {profile.shortName}, desenvolvedor full stack júnior: React e TypeScript na tela, .NET e PostgreSQL
+            na API, com testes automatizados no caminho. Antes do código, passei pelo suporte N2 em sistemas bancários, e é de lá que
             vem meu cuidado com erro, teste e com quem está do outro lado da tela.
           </p>
           <div className="flex flex-wrap items-center gap-2">

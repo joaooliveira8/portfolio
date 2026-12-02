@@ -207,11 +207,11 @@ export default function Work() {
           id="titulo-trabalho"
           className="mt-3 max-w-[18ch] font-display text-[40px] leading-[1] font-extrabold tracking-[-0.035em] sm:text-6xl"
         >
-          Do front ao back, quando o problema pede
+          Do front ao back, com teste no caminho
         </h2>
         <p className="mt-4 max-w-[62ch] text-lg text-sub">
-          Trabalho em plataformas web e mobile de logística. Meu foco é o front-end, mas sigo a tarefa até a API em
-          .NET quando é lá que o problema está. Cada PR que abro explica a situação, o que mudou e o que ficou sem
+          Trabalho em plataformas web e mobile de logística. Entrego da tela ao banco: React no front, .NET e
+          PostgreSQL na API, com testes automatizados no back-end. Cada PR que abro explica a situação, o que mudou e o que ficou sem
           testar.
         </p>
 

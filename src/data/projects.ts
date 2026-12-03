@@ -2,7 +2,7 @@
 // Para adicionar um projeto, copie um objeto e troque os textos.
 // `visual` é opcional: sem ele, o texto ocupa a largura toda.
 
-export type ProjectVisual = 'tickets' | 'portfolio'
+export type ProjectVisual = 'tickets' | 'portfolio' | 'racha'
 
 export type Project = {
   id: string
@@ -18,6 +18,30 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'racha',
+    meta: ['Front-end', 'React', 'Produto'],
+    title: 'Racha',
+    summary: 'Um app fictício para dividir a conta do bar, da república e da viagem no Pix, com o site que apresenta ele.',
+    problem:
+      'Dividir a conta vira calculadora na mesa: quem consumiu o quê, os 10% do garçom e os centavos que não fecham. E quem pagou ainda precisa cobrar todo mundo no grupo.',
+    action:
+      'Criei o produto e o site em React, TypeScript e Tailwind CSS. O simulador divide de verdade: cada item entre quem consumiu, os 10% na proporção do consumo e os centavos repartidos sem sobrar nenhum. As animações usam só CSS e um observador de rolagem, e somem para quem pede menos movimento.',
+    result:
+      'Quem visita marca quem pediu o quê na mesa 12 e vê o rateio mudar na hora, com a soma sempre batendo com a comanda. Na república, o acerto do mês sai com o menor número de Pix.',
+    // Números calculados com src/data.ts do repositório racha (mesa 12 e Casa Amarela), em dez/2026.
+    numbers: [
+      { value: 'R$ 0,00', label: 'de diferença entre as partes e a comanda' },
+      { value: '12 → 3', label: 'Pix para acertar o mês da república' },
+      { value: '0', label: 'bibliotecas de animação' },
+      { value: '2', label: 'temas, claro e escuro' },
+    ],
+    links: [
+      { label: 'Ver o site', href: 'https://racha-amber.vercel.app' },
+      { label: 'Ver no GitHub', href: 'https://github.com/joaooliveira8/racha' },
+    ],
+    visual: 'racha',
+  },
   {
     id: 'tickets',
     meta: ['Modelagem de sistemas', 'QA'],
